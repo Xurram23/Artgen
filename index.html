@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artgen - AI Content Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>🎨 Artgen</h1>
+            <p>AI Content Generator</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab active" data-tab="image">🖼 Rasm</button>
+            <button class="tab" data-tab="video">🎬 Video</button>
+            <button class="tab" data-tab="music">🎵 Musiqa</button>
+            <button class="tab" data-tab="shorts">📱 Shorts</button>
+            <button class="tab" data-tab="profile">👤 Profil</button>
+        </nav>
+
+        <main>
+            <!-- Rasm bo'limi -->
+            <section id="image" class="tab-content active">
+                <h2>AI Rasm Generatsiya</h2>
+                <input type="text" id="imagePrompt" placeholder="Rasmni tasvirlab bering...">
+                <select id="imageModel">
+                    <option value="gpt-image-2">GPT Image 2 (default)</option>
+                    <option value="nano-banana">Nano Banana</option>
+                    <option value="nano-banana-pro">Nano Banana Pro</option>
+                    <option value="seedream-4.5">Seedream 4.5</option>
+                </select>
+                <select id="imageRatio">
+                    <option value="2:3">Portret (2:3)</option>
+                    <option value="1:1">Kvadrat (1:1)</option>
+                    <option value="3:2">Landscape (3:2)</option>
+                </select>
+                <button onclick="generateImage()">Generatsiya qilish (30 🪙)</button>
+                <div id="imageResult"></div>
+            </section>
+
+            <!-- Video bo'limi -->
+            <section id="video" class="tab-content">
+                <h2>AI Video Generatsiya</h2>
+                <input type="text" id="videoPrompt" placeholder="Video tasviri...">
+                <select id="videoRatio">
+                    <option value="9:16">Portret (9:16)</option>
+                    <option value="16:9">Landscape (16:9)</option>
+                </select>
+                <button onclick="generateVideo()">Generatsiya qilish (100 🪙)</button>
+                <div id="videoResult"></div>
+            </section>
+
+            <!-- Musiqa bo'limi -->
+            <section id="music" class="tab-content">
+                <h2>AI Musiqa Generatsiya</h2>
+                <input type="text" id="musicPrompt" placeholder="Musiqa tasviri (stil, kayfiyat)...">
+                <select id="musicLength">
+                    <option value="15000">15 soniya</option>
+                    <option value="20000">20 soniya</option>
+                    <option value="30000">30 soniya</option>
+                </select>
+                <button onclick="generateMusic()">Generatsiya qilish (60 🪙)</button>
+                <div id="musicResult"></div>
+            </section>
+
+            <!-- Shorts bo'limi -->
+            <section id="shorts" class="tab-content">
+                <h2>AI Shorts Yaratish</h2>
+                <input type="text" id="shortsUrl" placeholder="YouTube/TikTok linki...">
+                <input type="number" id="shortsCount" placeholder="Nechta shorts (1-5)" value="3">
+                <button onclick="createShorts()">Yaratish (be…
